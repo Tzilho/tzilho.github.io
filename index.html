@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Material de Estudos — Dr. Logan Volkov | Hospital One State</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4f8;--surface:#fff;--ink:#1b1a22;--muted:#5d5a6b;--line:#ddd8e6;--red:#c8102e;--violet:#6b5b95;--soft:#efeaf6;--warn:#fff3d6;--warnink:#6b4a00;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15131c;--surface:#1f1c29;--ink:#efecf5;--muted:#a9a4ba;--line:#363149;--red:#ff4a63;--violet:#a898d6;--soft:#2a2540;--warn:#3a2f10;--warnink:#f2d58a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#15131c;--surface:#1f1c29;--ink:#efecf5;--muted:#a9a4ba;--line:#363149;--red:#ff4a63;--violet:#a898d6;--soft:#2a2540;--warn:#3a2f10;--warnink:#f2d58a}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",Impact,sans-serif;line-height:1.1;margin:0}
+.top{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:var(--surface);border-bottom:3px solid var(--red)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:21}
+.top b{font:700 20px "Barlow Condensed",sans-serif;white-space:nowrap}
+.top input{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 11px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.layout{display:grid;grid-template-columns:270px 1fr;max-width:1180px;margin:0 auto}
+nav{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 64px);overflow:auto;padding:18px 12px}
+nav a{display:flex;gap:8px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover{background:var(--soft)}
+nav a.done::after{content:"✓";margin-left:auto;color:var(--red);font-weight:700}
+nav small{display:block;margin:14px 10px 4px;color:var(--muted)}
+main{padding:20px 18px 80px;min-width:0}
+.hero{background:var(--violet);color:#fff;border-radius:14px;padding:30px 24px;border-bottom:8px solid var(--red)}
+.hero h1{font-size:clamp(38px,8vw,64px)}
+.hero p{margin:10px 0 0;max-width:52ch;color:#f1edfa}
+.hero .id{margin-top:18px;display:inline-block;background:#fff;color:#1b1a22;padding:6px 12px;border-radius:6px;font-weight:600}
+.bar{margin:16px 0;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.prog{color:var(--muted);font-size:15px}
+section{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--violet);border-radius:10px;padding:20px 18px;margin:18px 0}
+section h2{font-size:30px;margin-bottom:10px}
+section h3{font-size:21px;margin:18px 0 6px;color:var(--violet)}
+section.hide{display:none}
+.new{display:inline-block;background:var(--red);color:#fff;font:600 13px "Source Sans 3",sans-serif;padding:2px 8px;border-radius:5px;vertical-align:middle;margin-left:8px}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.rule{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
+.rule b{display:block}
+.pun{color:var(--red);font-weight:600}
+.note{background:var(--warn);color:var(--warnink);padding:10px 14px;border-radius:8px;margin:12px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+code{background:var(--soft);padding:2px 6px;border-radius:5px;font-size:15px;word-break:break-word}
+.codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.codes div{padding:6px 10px;border:1px solid var(--line);border-radius:6px}
+.codes .k{border-color:var(--red)}
+.codes b{color:var(--red)}
+.mark{margin-top:16px}
+.mark.on{background:var(--red);color:#fff;border-color:var(--red)}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px}
+.logo{width:104px;height:104px;display:block;margin-bottom:12px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.hl{width:36px;height:36px;flex:none}
+.gid{margin-top:16px;background:var(--red);color:#fff;padding:8px 12px;border-radius:6px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.03em}
+.chief{margin-top:12px;font:600 22px "Barlow Condensed",sans-serif}
+.pg{display:flex;justify-content:space-between;gap:8px;margin:20px -18px -20px;padding:9px 18px;background:var(--red);color:#fff;font:600 15px "Barlow Condensed",sans-serif;letter-spacing:.03em}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath fill='%236b5b95' fill-opacity='.09' d='M36 28h8v8h8v8h-8v8h-8v-8h-8v-8h8z'/%3E%3C/svg%3E");background-attachment:fixed}
+section{position:relative;overflow:hidden}
+section::before{content:"";position:absolute;right:-24px;bottom:-24px;width:170px;height:170px;opacity:.07;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23c8102e' d='M40 5h20v35h35v20H60v35H40V60H5V40h35z'/%3E%3C/svg%3E") no-repeat center/contain}
+.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 210px;gap:8px;align-items:end;padding-bottom:0}
+.hero .txt{position:relative;z-index:1;padding-bottom:26px}
+.hero .city{position:absolute;left:0;right:0;bottom:0;width:100%;height:65%;opacity:.3}
+.hero .doc{position:relative;z-index:1;width:210px;height:auto;display:block}
+.mascot{position:fixed;right:10px;bottom:calc(6px + env(safe-area-inset-bottom,0px));width:76px;height:auto;z-index:5;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:560px){.hero{grid-template-columns:1fr 125px}.hero .doc{width:125px}.mascot{width:54px}}
+@media print{.mascot{display:none}}
+#menu{display:none}
+@media(max-width:820px){
+.layout{display:block}
+#menu{display:inline-block}
+nav{position:fixed;inset:0 25% 0 0;top:0;max-height:none;z-index:30;background:var(--surface);padding-top:calc(70px + env(safe-area-inset-top,0px));transform:translateX(-105%);transition:transform .2s;border-right:3px solid var(--red)}
+nav.open{transform:none}
+.top b{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.top,nav,.mark,#menu{display:none}.layout{display:block}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><symbol id="doc" viewBox="0 0 200 300">
+<rect x="70" y="238" width="60" height="62" fill="#1c1a1f"/>
+<path d="M84 120L100 180L116 120V240H84Z" fill="#8a4a22"/>
+<rect x="84" y="234" width="32" height="9" fill="#3b2a1c"/><rect x="95" y="235" width="10" height="7" fill="#c9a24a"/>
+<path d="M38 300L46 152Q53 126 84 117L98 205L90 300Z" fill="#ebe9e4" stroke="#b9b5ad" stroke-width="1.5"/>
+<path d="M162 300L154 152Q147 126 116 117L102 205L110 300Z" fill="#ebe9e4" stroke="#b9b5ad" stroke-width="1.5"/>
+<rect x="54" y="230" width="26" height="30" rx="3" fill="none" stroke="#b9b5ad" stroke-width="1.5"/>
+<rect x="88" y="98" width="24" height="26" fill="#d9a27c"/>
+<path d="M80 118Q70 178 100 192Q130 178 120 118" fill="none" stroke="#5b2a2a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="100" cy="195" r="8" fill="#6b4a3a" stroke="#2a1a1a" stroke-width="2"/>
+<ellipse cx="100" cy="76" rx="28" ry="33" fill="#e6b48e"/>
+<path d="M70 74Q68 38 100 38Q132 38 130 74Q124 54 100 54Q76 54 70 74Z" fill="#2a1b12"/>
+<path d="M70 76Q66 108 78 132Q100 172 122 132Q134 108 130 76Q124 96 100 96Q76 96 70 76Z" fill="#3a2415"/>
+<path d="M80 92Q100 82 120 92Q100 101 80 92Z" fill="#2f1c10"/>
+<path d="M93 104Q100 108 107 104" fill="none" stroke="#c98f6d" stroke-width="2" stroke-linecap="round"/>
+<circle cx="88" cy="72" r="3.2" fill="#243545"/><circle cx="112" cy="72" r="3.2" fill="#243545"/>
+<path d="M80 64Q88 60 95 64M105 64Q112 60 120 64" fill="none" stroke="#2a1b12" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M100 74L97 86Q100 89 103 86" fill="none" stroke="#c48f6b" stroke-width="2" stroke-linecap="round"/>
+</symbol>
+<symbol id="logo" viewBox="0 0 120 120"><defs><path id="lt" d="M24 60a36 36 0 0 1 72 0"/><path id="lb" d="M10 60a50 50 0 0 0 100 0"/></defs>
+<circle cx="60" cy="60" r="58" fill="#14121a" stroke="#e9c9c9" stroke-width="3"/><circle cx="60" cy="60" r="30" fill="none" stroke="#c8102e" stroke-width="2"/>
+<path fill="#c8102e" d="M54 42h12v12h12v12H66v12H54V66H42V54h12z"/>
+<text font-family="Arial,sans-serif" font-weight="700" font-size="10" fill="#f4e9e9" letter-spacing="1"><textPath href="#lt" startOffset="50%" text-anchor="middle">DR. LOGAN VOLKOV</textPath></text>
+<text font-family="Arial,sans-serif" font-weight="700" font-size="8" fill="#f4e9e9" letter-spacing="1"><textPath href="#lb" startOffset="50%" text-anchor="middle">ONE STATE · SANTA CRUZ</textPath></text>
+</symbol></svg>
+<svg class="mascot" viewBox="0 0 200 300" aria-hidden="true"><use href="#doc"/></svg>
+<header class="top">
+<button id="menu" aria-label="Abrir menu">Menu</button>
+<svg class="hl" viewBox="0 0 120 120" aria-hidden="true"><use href="#logo"/></svg><b>Dr. Logan Volkov</b>
+<input id="q" type="search" placeholder="Buscar regra, código, cargo…" aria-label="Buscar">
+<button id="theme" aria-label="Alternar tema">Tema</button>
+</header>
+<div class="layout">
+<nav id="nav" aria-label="Seções"></nav>
+<main>
+<div class="hero">
+<svg class="city" viewBox="0 0 600 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff"><rect x="10" y="120" width="70" height="80"/><rect x="90" y="90" width="60" height="110"/><rect x="170" y="40" width="230" height="160"/><rect x="410" y="100" width="70" height="100"/><rect x="490" y="70" width="60" height="130"/><rect x="555" y="130" width="45" height="70"/></g><path fill="#c8102e" d="M270 55h20v20h20v20h-20v20h-20V95h-20V75h20z"/><g fill="#6b5b95"><rect x="190" y="130" width="22" height="28"/><rect x="230" y="130" width="22" height="28"/><rect x="330" y="130" width="22" height="28"/><rect x="370" y="130" width="22" height="28"/><rect x="280" y="150" width="40" height="50"/></g></svg>
+<div class="txt">
+<h1>Material de Estudos</h1>
+<svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Logo Dr. Logan Volkov"><use href="#logo"/></svg>
+<p>Guia de formação do Hospital One State, servidor Santa Cruz: condutas, medidas disciplinares, atendimento, rádio e protocolos de rua.</p>
+<div class="chief">Médico chefe Dr. Volkov</div>
+<span class="id">Dr. Logan Volkov · v2.0</span>
+<div class="gid">G.I.D · GRUPO DE INSTRUÇÃO DISCIPLINAR</div>
+</div>
+<svg class="doc" viewBox="0 0 200 300" role="img" aria-label="Dr. Logan Volkov"><use href="#doc"/></svg>
+</div>
+<div class="bar"><i id="pb"></i></div>
+<div class="prog" id="pt"></div>
+<div class="note">As seções marcadas como <span class="new">NOVO</span> são complementos. Confirme valores, pisos, vagas e punições com a liderança do One State antes de usar como regra oficial.</div>
+
+<section id="s1" data-t="Uso do Flobby">
+<h2>1. Uso do Flobby</h2>
+<p>O Flobby é o rádio interno do hospital. Só os oficiais têm acesso às mensagens. Todos os assuntos internos passam por ele.</p>
+<ul><li>Proibido tratar de assuntos pessoais ou alheios ao hospital.</li>
+<li>Formato: <code>/flobby sua mensagem</code></li>
+<li>Teste com novos recrutas: <code>/flobby teste</code> (a palavra <code>flobby</code> sempre em minúsculas).</li></ul>
+</section>
+
+<section id="s2" data-t="Condutas internas">
+<h2>2. Condutas internas</h2>
+<div class="rule"><b>Falsa acusação a colegas</b>Denúncias só com provas. <span class="pun">Punição: 1 reprimenda.</span></div>
+<div class="rule"><b>Arruaça no corredor/balcão</b>Música na call, emojis, danças e palavrões. <span class="pun">Punição: reprimenda verbal a 1 reprimenda.</span></div>
+<div class="rule"><b>Sair para o trabalho sozinho</b>Reanimação só com médico experiente e autorização da liderança. <span class="pun">Punição: advertência verbal a 1 reprimenda.</span></div>
+<div class="rule"><b>Tratar ou vender remédio fora do hospital</b>Venda só no balcão/corredor, piso 0 e garagem. <span class="pun">Punição: advertência verbal a 1 reprimenda.</span></div>
+<div class="rule"><b>Sair do hospital sem autorização</b>Vale para trabalho e assuntos pessoais. Peça autorização no Flobby. <span class="pun">Punição: advertência verbal a 1 reprimenda.</span></div>
+<div class="rule"><b>Subir ao piso 2 sem autorização</b><span class="pun">Punição: advertência verbal; 1 reprimenda se insistir.</span></div>
+<div class="rule"><b>Assuntos paralelos com facção</b>Conversa em chat ou call pode configurar associação criminosa. <span class="pun">Punição: 1 reprimenda até exoneração.</span></div>
+<div class="rule"><b>Conta secundária em facção</b><span class="pun">Punição: exoneração.</span></div>
+<div class="rule"><b>Abandonar viatura</b>Ao terminar farme ou patrulha, descarte no check-point (círculo vermelho) do elevador, piso 0. <span class="pun">Punição: advertência verbal; 1 reprimenda se insistir.</span></div>
+<h3>Outras orientações</h3>
+<ul><li>Atenda ligações só no piso 0, para não atrapalhar a call. Em formação, treinamento e aula, não atenda.</li>
+<li>Relacionamentos dentro do hospital são proibidos. Casais mantêm o relacionamento fora do horário de trabalho.</li></ul>
+</section>
+
+<section id="s3" data-t="Medidas disciplinares MD">
+<h2>3. Medidas disciplinares (MD)</h2>
+<div class="tbl"><table>
+<tr><th>Código</th><th>Regra</th><th>Resumo</th></tr>
+<tr><td>MD.1</td><td>Proibido</td><td>Negar socorro ou vender remédio/tratamento sem justificativa RP. Exceções: risco de vida ou cena bloqueada pela segurança.</td></tr>
+<tr><td>MD.2</td><td>Proibido</td><td>Usar arma de fogo, mesmo fora de serviço.</td></tr>
+<tr><td>MD.3</td><td>Obrigatório</td><td>Seguir as regras gerais da corporação. Todo membro é responsável por conhecê-las.</td></tr>
+<tr><td>MD.4</td><td>Proibido</td><td>Usar veículos da corporação para fins pessoais.</td></tr>
+<tr><td>MD.5</td><td>Proibido</td><td>Emitir atestado fora do ambiente hospitalar.</td></tr>
+<tr><td>MD.6</td><td>Proibido</td><td>Atuar em tiroteio ou risco de vida. Atendimento só após liberação da área pela polícia.</td></tr>
+<tr><td>MD.7</td><td>Proibido</td><td>Associação com gangues ou crimes. Resulta em desligamento imediato.</td></tr>
+<tr><td>MD.8</td><td>Proibido</td><td>Desrespeito a colegas ou civis.</td></tr>
+<tr><td>MD.9</td><td>Proibido</td><td>Ignorar ordens ou desrespeitar a hierarquia.</td></tr>
+<tr><td>MD.10</td><td>Proibido</td><td>Usar veículo particular em atendimento ou emergência.</td></tr>
+<tr><td>MD.11</td><td>Obrigatório</td><td>Manter conduta imersiva: comandos, vocabulário técnico e presença nos locais corretos.</td></tr>
+<tr><td>MD.12</td><td>Proibido</td><td>Atacar civil com taser sem legítima defesa.</td></tr>
+<tr><td>RP.16</td><td>Proibido</td><td>Atos criminosos ou agressivos contra a própria corporação. Punição severa.</td></tr>
+</table></div>
+</section>
+
+<section id="s4" data-t="Presença turnos faltas">
+<h2>4. Presença nos turnos</h2>
+<p>Apresente-se no turno escolhido (manhã, tarde, noite ou madrugada). Você pode entrar no RP em qualquer turno.</p>
+<div class="note">Mínimo de 3 horas ativo no seu turno. Para faltar, justifique ao seu líder no Discord.</div>
+<div class="tbl"><table>
+<tr><th>Faltas seguidas sem justificativa</th><th>Consequência</th></tr>
+<tr><td>2</td><td>1 notificação no Discord</td></tr>
+<tr><td>3</td><td>1 reprimenda</td></tr>
+<tr><td>4</td><td>Exoneração</td></tr>
+</table></div>
+<p>Com 3 reprimendas, o membro fica sujeito à exoneração e à perda da farda.</p>
+</section>
+
+<section id="s5" data-t="Patentes cargos hierarquia">
+<h2>5. Patentes e cargos</h2>
+<p>Do topo para a base:</p>
+<ul>
+<li><b>Médico(a) Chefe</b></li>
+<li><b>Médico(a) Sub-chefe</b> (3)</li>
+<li><b>Plantonista Supervisor</b> (3 vagas): supervisiona, fiscaliza e organiza turnos e lideranças.</li>
+<li><b>Plantonista Instrutor</b> (3 vagas): aplica treinamentos e aulões para enfermeiros e capacitação para médicos.</li>
+<li><b>Médico Especializado, Líder e Sub-líder:</b> organiza e gere o andamento dos turnos.</li>
+<li><b>Médico Especializado, Equipe SAMU</b> (4 vagas).</li>
+<li><b>Clínico Geral, Aux. de turno:</b> ajuda os líderes a gerir o turno.</li>
+<li><b>Efetivo geral:</b> clínico geral, médico residente, médico interno, assistente médico e enfermeiro.</li>
+</ul>
+</section>
+
+<section id="s6" data-t="Regras básicas do jogo RP AFK metagame power game VDM amor à vida">
+<h2>6. Regras básicas do RP</h2>
+<div class="rule"><b>AFK</b>Ausente da tela enquanto logado. Ex.: ficar parado numa abordagem. Consequência: advertência ou banimento.</div>
+<div class="rule"><b>Metagame</b>Usar informação de fora do jogo dentro do RP. Ex.: achar alguém pela live. Consequência: punição severa.</div>
+<div class="rule"><b>Power game</b>Forçar ações impossíveis. Ex.: sobreviver a um tiro na cabeça sem justificativa.</div>
+<div class="rule"><b>VDM (Vehicle Death Match)</b>Usar veículo contra jogadores sem motivo. Consequência: advertência ou banimento.</div>
+<div class="rule"><b>Amor à vida</b>Agir como se a vida do personagem fosse real. Ex.: enfrentar vários policiais armados sem preparo.</div>
+</section>
+
+<section id="s7" data-t="Corredor balcão regras">
+<h2>7. Regras do corredor / balcão</h2>
+<ul><li>Não passe tratamento ou remédio a cidadãos armados.</li>
+<li>Organize o balcão por farda (verde, branco, azul…).</li>
+<li>Máximo de 3 remédios por paciente, exceto militares e policiais.</li>
+<li>Peça permissão no Flobby e dê <code>QTX</code> antes de sair do jogo.</li>
+<li>Fique atento ao aviso "CALL FECHADA". Em desordem no piso 1, mantenha a call fechada. A patente mais alta presente resolve e, se preciso, chama a administração.</li></ul>
+</section>
+
+<section id="s8" data-t="Passo a passo remédios tratamento venda comprimidos">
+<h2>8. Doar remédios e vender comprimidos</h2>
+<h3>Fornecer tratamento</h3>
+<ol><li>Toque nos 3 pontinhos.</li><li>Toque no ícone da Aliança Médica.</li><li>Escolha <b>Doar remédios</b>.</li><li>Selecione o nome do paciente.</li></ol>
+<h3>Vender comprimidos</h3>
+<ol><li>Toque nos 3 pontinhos.</li><li>Toque no ícone da Aliança Médica.</li><li>Escolha <b>Vender comprimidos</b>.</li><li>Selecione o nome do paciente.</li></ol>
+</section>
+
+<section id="s9" data-t="Códigos Q rádio">
+<h2>9. Códigos Q</h2>
+<p>Ensine primeiro os códigos em vermelho, que o recruta usa de imediato.</p>
+<div class="codes" id="codes"></div>
+</section>
+
+<section id="s10" data-t="Regras de farme viatura">
+<h2>10. Regras de farme</h2>
+<ul><li>Só saia para farmar após pedir autorização no Flobby e receber a liberação de um oficial.</li>
+<li>Ao embarcar, ligue os piscas e o gravador de tela para registrar qualquer ação contra você e subir ao suporte.</li>
+<li>Durante o farme, não fale com ninguém e não reaja, mesmo se for atacado. Registre tudo e suba suporte.</li>
+<li>Se tentarem atirar ou bater na viatura, use a macro <code>ATENÇÃO, VIATURA DE FARME</code>. Se ignorarem, não reaja: registre pelo drone e suba suporte.</li>
+<li>Não saia da viatura. <span class="pun">Proibido reanimar ou vender medicação em viatura de farme.</span></li>
+<li>Viatura presa, capotada ou na água: peça ajuda a um ADM com <code>/help</code>.</li></ul>
+</section>
+
+<section id="s11" data-t="PTR SUS reanimação equipe">
+<h2>11. Regras da PTR (SUS)</h2>
+<ul><li>Se o local da reanimação estiver em ação, não reanime ninguém. Se houver oficial da lei desmaiado, salve-o primeiro e reanime os outros só após a autorização dele.</li>
+<li>Todas as vidas importam: salve todos ou não faça o procedimento.</li>
+<li>Passe o tratamento a quem foi reanimado, se possível na viatura.</li>
+<li>Não entre em QG com viatura. Se o chamado for lá dentro, pergunte antes se pode salvar; se puder, um farda desce e pede licença. O ideal é evitar.</li>
+<li>Drone sempre, sem avisar que está dronando, ou a prova perde a validade.</li>
+<li>Descarte as viaturas no elevador do piso 0. Envie relatórios no início, durante e no fim.</li></ul>
+<h3>Modelos de relatório</h3>
+<p><code>/flobby Equipe SUS INICIANDO PTR [Dr. Logan Volkov] [Dra. Fulana] - [0 VTRS RECUPERADAS e 0 VIDAS SALVAS]</code></p>
+<p><code>/flobby Equipe SUS EM PTR [nomes] - [0 VTRS RECUPERADAS e 0 VIDAS SALVAS]</code></p>
+<p><code>/flobby Equipe SUS FINALIZANDO PTR [nomes] - [0 VTRS RECUPERADAS e 0 VIDAS SALVAS]</code></p>
+<p>Macro para atendimento externo: <code>EQUIPE MÉDICA EM ATENDIMENTO, SE AFASTE E NÃO ATIRE, TKS!</code></p>
+<h3>Funções na equipe</h3>
+<ul><li><b>P1:</b> não abandona o volante. Para reanimar, troque num local seguro com um farda.</li>
+<li><b>P2:</b> relatórios no Flobby e macro de atendimento. Reveza com o P1.</li>
+<li><b>P3 e P4:</b> responsáveis pelos atendimentos.</li></ul>
+</section>
+
+<section id="s12" data-t="Ética sigilo conduta médica novo">
+<h2>12. Ética e sigilo médico <span class="new">NOVO</span></h2>
+<ul><li>O médico é figura neutra: atende todos, sem escolher lado.</li>
+<li>Não revele informações de pacientes a facções, policiais ou terceiros sem motivo RP válido.</li>
+<li>Trate cada paciente com respeito, inclusive em cena tensa.</li>
+<li>Não use informação de bastidores (Discord, lives) para decidir atendimentos: isso é metagame.</li>
+<li>Em dúvida, pergunte ao líder de turno pelo Flobby antes de agir.</li></ul>
+</section>
+
+<section id="s13" data-t="Triagem atendimento prioridade segurança de cena novo">
+<h2>13. Triagem e segurança de cena <span class="new">NOVO</span></h2>
+<ol><li><b>Segurança primeiro:</b> a cena está liberada pela polícia? Há armas ou ação em andamento? Se sim, aguarde.</li>
+<li><b>Sinalize:</b> use a macro de atendimento e ligue os piscas.</li>
+<li><b>Prioridade:</b> oficial da lei desmaiado primeiro, depois quem corre maior risco.</li>
+<li><b>Atenda:</b> reanime ou cure, depois entregue o tratamento (máx. 3 remédios por paciente).</li>
+<li><b>Relate:</b> avise no Flobby com <code>Q.R.U</code> (ocorrência) e, ao terminar, <code>Q.R.V</code> (disponível).</li></ol>
+</section>
+
+<section id="s14" data-t="Atestados documentos hospital novo">
+<h2>14. Atestados e documentos <span class="new">NOVO</span></h2>
+<ul><li>Atestados e documentos oficiais só dentro do hospital e em ambiente controlado (MD.5).</li>
+<li>Emita apenas com justificativa RP coerente. Não faça atestado em troca de favores.</li>
+<li>Não adultere nem repasse documentos de outro médico.</li></ul>
+</section>
+
+<section id="s15" data-t="Checklist do plantão novo">
+<h2>15. Checklist do plantão <span class="new">NOVO</span></h2>
+<ul><li>Cheguei no horário do meu turno e vou cumprir as 3 horas mínimas.</li>
+<li>Avisei no <code>/flobby</code> que estou disponível (<code>Q.R.V</code>).</li>
+<li>Sei quem é o líder e o sub-líder do turno.</li>
+<li>Não tenho arma e não vou sair sozinho.</li>
+<li>Vou pedir autorização antes de sair do hospital ou subir ao piso 2.</li>
+<li>Ao sair, aviso com <code>QTX</code> e descarto a viatura no piso 0.</li></ul>
+</section>
+
+<section id="s16" data-t="Atualizações de regras código de cor triagem prontuário novo">
+<h2>16. Atualizações de regras <span class="new">NOVO</span></h2>
+<div class="note">Não encontrei o regulamento oficial publicado do One State (Santa Cruz). Estas são práticas comuns de RP médico: confirme cada item com a liderança e ajuste aqui.</div>
+<ul><li><b>Código de cor na triagem:</b> verde (leve), amarelo (atenção), laranja (deterioro, prioridade) e vermelho (risco de vida).</li>
+<li><b>Autoridade:</b> dentro do hospital o médico tem a autoridade principal sobre pacientes e civis, respeitando as patentes.</li>
+<li><b>Prontuário:</b> registre o atendimento sempre que o sistema pedir.</li>
+<li><b>Socorro:</b> não negue ajuda a inconsciente, salvo pedidos abusivos repetidos da mesma pessoa.</li>
+<li><b>Provas:</b> em saídas externas, mantenha gravação e drone ativos e não avise que está gravando.</li>
+<li><b>Hospital neutro:</b> sem armas e sem ações criminosas dentro do hospital.</li>
+<li><b>Rádio:</b> assuntos internos só no Flobby, nunca informações para facções.</li></ul>
+</section>
+
+<div class="empty" id="empty">Nada encontrado. Tente outra palavra.</div>
+<footer>Material de estudos · Dr. Logan Volkov · Hospital One State, Santa Cruz</footer>
+</main>
+</div>
+<script>
+(function(){
+var secs=[].slice.call(document.querySelectorAll("section"));
+var nav=document.getElementById("nav");
+var done={};
+try{done=JSON.parse(localStorage.getItem("lv-done")||"{}")}catch(e){}
+function save(){try{localStorage.setItem("lv-done",JSON.stringify(done))}catch(e){}}
+var links=[];
+secs.forEach(function(s){
+var a=document.createElement("a");a.href="#"+s.id;
+a.textContent=s.querySelector("h2").childNodes[0].textContent.trim();
+a.onclick=function(){nav.classList.remove("open")};
+nav.appendChild(a);links.push(a);
+var b=document.createElement("button");b.className="mark";b.type="button";
+b.onclick=function(){done[s.id]=!done[s.id];save();render()};
+s.appendChild(b);s._b=b;
+var pg=document.createElement("div");pg.className="pg";var nn=secs.indexOf(s)+1;pg.innerHTML="<span>PAG. "+(nn<10?"0":"")+nn+"</span><span>Médico chefe Dr. Volkov</span>";s.appendChild(pg);
+});
+function render(){
+var n=0;
+secs.forEach(function(s,i){var d=!!done[s.id];if(d)n++;
+s._b.textContent=d?"Lido ✓ (toque para desmarcar)":"Marcar como lido";
+s._b.className="mark"+(d?" on":"");
+links[i].className=d?"done":"";});
+document.getElementById("pb").style.width=(n/secs.length*100)+"%";
+document.getElementById("pt").textContent=n+" de "+secs.length+" seções lidas";
+}
+var codes=[["Q.A.P","Na escuta",1],["Q.R.A","Nome",1],["Q.R.L","Estou ocupado"],["Q.R.M","Ruído na comunicação"],["Q.R.S","Transmita mais devagar"],["Q.R.T","Fora do ar / parou de transmitir"],["Q.R.U","Ocorrência",1],["Q.R.V","Estou disponível",1],["Q.R.X","Aguarde"],["Q.S.L","Entendido",1],["Q.S.M","Repita a mensagem"],["Q.S.O","Comunicado ou contato"],["Q.T.C","Mensagem"],["Q.T.H","Local",1],["Q.T.I","A caminho",1],["Q.T.A","Cancelar mensagem ou missão",1],["Q.T.X","Sairei por tempo indeterminado"],["Q.S.V","Viatura"],["Q.S.J","Dinheiro"],["Q.R.R","Solicitar apoio em desvantagem",1],["T.K.S","Obrigado",1]];
+document.getElementById("codes").innerHTML=codes.map(function(c){return '<div class="'+(c[2]?"k":"")+'">'+(c[2]?"<b>"+c[0]+"</b>":c[0])+" = "+c[1]+"</div>"}).join("");
+document.getElementById("menu").onclick=function(){nav.classList.toggle("open")};
+document.getElementById("theme").onclick=function(){
+var r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+r.dataset.theme=dark?"light":"dark"};
+document.getElementById("q").oninput=function(){
+var v=this.value.trim().toLowerCase(),any=false;
+secs.forEach(function(s){var m=!v||(s.dataset.t+" "+s.textContent).toLowerCase().indexOf(v)>-1;
+s.classList.toggle("hide",!m);if(m)any=true});
+document.getElementById("empty").style.display=any?"none":"block"};
+render();
+})();
+</script>
+</body>
+</html>
